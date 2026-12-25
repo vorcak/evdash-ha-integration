@@ -1,7 +1,7 @@
 {
   "domain": "evdash_ha",
   "name": "evDash HA",
-  "categories": ["car", "sensor"],
+  "categories": ["vehicles_transport.cars_evs"],
   "codeowners": ["@vorcak"],
   "config_flow": true,
   "dependencies": ["webhook"],
