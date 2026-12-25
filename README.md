@@ -8,6 +8,22 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 
 ---
 
+## Ukázky z Home Assistantu (Kia EV9c)
+
+### Hlavní přehled vozu, nabíjení a teploty
+![Přehled vozu EV9c v Home Assistantu](docs/screenshots/ev9c-overview.png)
+
+### Živá OBD2 telemetrie (M5Stack + vLinker)
+![Live OBD2 senzory EV9c](docs/screenshots/ev9c-live-obd2.png)
+
+### Napětí všech 152 článků a teploty modulů
+![Články baterie EV9c](docs/screenshots/ev9c-cells.png)
+
+### Průběh jízdy (spotřeba, rychlost, výškový profil)
+![Graf průběhu jízdy EV9c](docs/screenshots/ev9c-trip-chart.png)
+
+---
+
 ## Co integrace umí
 
 - **Lokální Push webhooky (bez cloudu):**
