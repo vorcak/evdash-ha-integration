@@ -8,12 +8,12 @@ Tento návod pokrývá jak **nahrání tohoto repozitáře na tvůj GitHub** (ab
 
 1. Přihlas se na [github.com](https://github.com) a vytvoř nový **veřejný (Public)** repozitář, např. `evdash-ha-integration`.
    - **Nezaškrtávej** *Add a README file* ani *.gitignore* (repozitář musí být prázdný).
-2. V souboru `custom_components/evdash_ha/manifest.json` a v `README.md` nahraď `YOUR_GITHUB_USER` svým skutečným GitHub uživatelským jménem.
+2. V souboru `custom_components/evdash_ha/manifest.json` a v `README.md` je nastaveno GitHub uživatelské jméno `vorcak`.
 3. Ve složce `D:\AI\gemini\evdash_ha_integration` spusť v PowerShellu:
 
 ```powershell
 Set-Location "D:\AI\gemini\evdash_ha_integration"
-git remote add origin https://github.com/<TVUJ_UCET>/evdash-ha-integration.git
+git remote add origin https://github.com/vorcak/evdash-ha-integration.git
 git push -u origin main
 ```
 
@@ -31,7 +31,7 @@ Hotovo! Teď můžeš komukoli poslat odkaz na svůj GitHub repozitář.
 ### Přes HACS (nejjednodušší)
 1. V Home Assistantu otevři **HACS**.
 2. Vpravo nahoře klikni na **⋮ → Vlastní repozitáře**.
-3. Do pole URL zadej `https://github.com/<TVUJ_UCET>/evdash-ha-integration`, vyber kategorii **Integrace** a potvrď **Přidat**.
+3. Do pole URL zadej `https://github.com/vorcak/evdash-ha-integration`, vyber kategorii **Integrace** a potvrď **Přidat**.
 4. Klikni na přidaný záznam **evDash HA** → **Stáhnout**.
 5. **Restartuj Home Assistant** (*Vývojářské nástroje → Restartovat*).
 

@@ -29,7 +29,7 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 2. Klikni vpravo nahoře na **⋮ → Vlastní repozitáře (Custom repositories)**.
 3. Vlož URL tohoto repozitáře:
    ```text
-   https://github.com/YOUR_GITHUB_USER/evdash-ha-integration
+   https://github.com/vorcak/evdash-ha-integration
    ```
 4. Vyber kategorii **Integrace (Integration)** a klikni na **Přidat**.
 5. Najdi **evDash HA**, klikni na **Stáhnout (Download)** a **restartuj Home Assistant**.
