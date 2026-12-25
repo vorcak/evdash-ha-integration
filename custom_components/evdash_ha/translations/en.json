@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add evDash HA Vehicle",
+        "description": "Configure a vehicle to receive local OBD2 telemetry from M5Stack CoreS3 or the evDash HA Android app via Home Assistant webhooks.",
+        "data": {
+          "car_name": "Vehicle Name (e.g. Kia EV9)",
+          "car_id": "Vehicle ID (lowercase letters, digits, _, e.g. ev9)",
+          "vin": "Vehicle VIN (optional, used to route multiple vehicles)",
+          "max_cells": "Maximum battery cell count",
+          "webhook_telemetry": "Live telemetry webhook ID",
+          "webhook_batch": "Batch telemetry webhook ID"
+        }
+      }
+    },
+    "error": {
+      "invalid_car_id": "Vehicle ID may contain only lowercase letters (a-z), digits (0-9), and underscores (_).",
+      "invalid_webhook": "Webhook ID cannot be empty."
+    },
+    "abort": {
+      "already_configured": "A vehicle with this ID is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit evDash HA Vehicle",
+        "data": {
+          "car_name": "Vehicle Name",
+          "vin": "Vehicle VIN (optional)",
+          "max_cells": "Maximum battery cell count"
+        }
+      }
+    }
+  }
+}

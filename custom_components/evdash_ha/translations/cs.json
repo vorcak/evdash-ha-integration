@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přidat vozidlo evDash HA",
+        "description": "Nastavte vozidlo pro příjem lokální OBD2 telemetrie z M5Stack CoreS3 nebo Android aplikace evDash HA přes Home Assistant webhooky.",
+        "data": {
+          "car_name": "Název vozidla (např. Kia EV9)",
+          "car_id": "ID vozidla (malá písmena, číslice, _, např. ev9)",
+          "vin": "VIN vozidla (volitelné, pro rozlišení více aut)",
+          "max_cells": "Maximální počet článků baterie",
+          "webhook_telemetry": "Webhook ID pro živou telemetrii",
+          "webhook_batch": "Webhook ID pro dávkový přenos (batch)"
+        }
+      }
+    },
+    "error": {
+      "invalid_car_id": "ID vozidla smí obsahovat pouze malá písmena (a-z), číslice (0-9) a podtržítko (_).",
+      "invalid_webhook": "Webhook ID nesmí být prázdné."
+    },
+    "abort": {
+      "already_configured": "Vozidlo s tímto ID je již nastaveno."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Upravit vozidlo evDash HA",
+        "data": {
+          "car_name": "Název vozidla",
+          "vin": "VIN vozidla (volitelné)",
+          "max_cells": "Maximální počet článků baterie"
+        }
+      }
+    }
+  }
+}

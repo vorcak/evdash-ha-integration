@@ -1,0 +1,5 @@
+{
+  "name": "evDash HA (M5Stack CoreS3 & EV Telemetry)",
+  "render_readme": true,
+  "homeassistant": "2024.6.0"
+}

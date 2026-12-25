@@ -1,0 +1,70 @@
+# Ukázkový Lovelace dashboard pro integraci evDash HA
+# Nahraď "ev9" svým zvoleným car_id.
+title: evDash HA
+views:
+  - title: Přehled
+    path: overview
+    icon: mdi:car-electric
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: entity
+            entity: sensor.evdash_ev9_soc
+            name: SoC
+          - type: entity
+            entity: sensor.evdash_ev9_soh
+            name: SoH
+          - type: entity
+            entity: sensor.evdash_ev9_vykon_baterie
+            name: Výkon
+          - type: entity
+            entity: sensor.evdash_ev9_rychlost
+            name: Rychlost
+          - type: entity
+            entity: sensor.evdash_ev9_rozdil_clanku
+            name: Rozdíl článků
+          - type: entity
+            entity: sensor.evdash_ev9_napeti_12v
+            name: 12V baterie
+
+      - type: entities
+        title: Baterie a jízda
+        entities:
+          - entity: sensor.evdash_ev9_napeti_baterie
+          - entity: sensor.evdash_ev9_proud_baterie
+          - entity: sensor.evdash_ev9_teplota_baterie_min
+          - entity: sensor.evdash_ev9_teplota_baterie_max
+          - entity: sensor.evdash_ev9_ujeta_vzdalenost_cesty
+          - entity: sensor.evdash_ev9_prumerna_spotreba_cesty
+          - entity: sensor.evdash_ev9_odometr
+          - entity: binary_sensor.evdash_ev9_nabijeni
+          - entity: binary_sensor.evdash_ev9_zapalovani
+
+      - type: entities
+        title: TPMS (tlaky a teploty)
+        entities:
+          - entity: sensor.evdash_ev9_pneu_pl_tlak
+          - entity: sensor.evdash_ev9_pneu_pp_tlak
+          - entity: sensor.evdash_ev9_pneu_zl_tlak
+          - entity: sensor.evdash_ev9_pneu_zp_tlak
+          - entity: sensor.evdash_ev9_pneu_pl_teplota
+          - entity: sensor.evdash_ev9_pneu_pp_teplota
+          - entity: sensor.evdash_ev9_pneu_zl_teplota
+          - entity: sensor.evdash_ev9_pneu_zp_teplota
+
+      - type: entities
+        title: Jízdy a diagnostika
+        entities:
+          - entity: select.ev9_vybrana_jazda
+          - entity: sensor.ev9_vybrana_jazda
+          - entity: sensor.evdash_ev9_dtc_zaznam
+          - entity: button.evdash_ev9_vymazat_dtc
+          - entity: sensor.evdash_sync_verify
+
+      - type: map
+        title: Poloha vozidla
+        entities:
+          - entity: device_tracker.evdash_ev9_car
+        default_zoom: 13

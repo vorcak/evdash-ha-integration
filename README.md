@@ -1,0 +1,169 @@
+# evDash HA — Home Assistant Custom Integration
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.6%2B-blue.svg)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijímá živou OBD2 a GPS telemetrii z **M5Stack CoreS3** (a volitelně přes BLE bridge z Android aplikace **evDash HA / Android Auto**) přímo přes lokální webhooky — **bez cloudu, bez registrace, s podporou více vozidel přes VIN**.
+
+---
+
+## Co integrace umí
+
+- **Lokální Push webhooky (bez cloudu):**
+  - `POST /api/webhook/evdash_telemetry` — příjem jednotlivých živých záznamů
+  - `POST /api/webhook/evdash_batch` — příjem dávky uložených offline záznamů (`{"batch": [...]}`)
+- **Podpora více vozidel (Multi-Car):** automatické rozřazení příchozích dat podle **VIN** (případně `carId`).
+- **45+ entit pro každé vozidlo:** SoC, SoH, HV napětí/proud/výkon, **všechny články baterie + rozdíl v mV**, teploty modulů a ohřevu, 12V baterie, TPMS tlaky a teploty všech 4 kol, spotřeba, dojezd/odometr, otáčky motorů, celková energie, nabíjení/zapalování, DTC chyby + tlačítko pro vymazání.
+- **Trasy a 20m grafy jízd:** automatické ukládání denní trasy (`sensor.trasa_evdash_<id>`) i posledních 30 jízd s 20m vzorky (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), připraveno přímo pro mobilní aplikaci **evDash HA** i Lovelace dashboard.
+- **Ověření synchronizace pro M5Stack SD zálohu:** globální senzor `sensor.evdash_sync_verify`, který firmware kontroluje před bezpečným promazáním odeslané SD fronty.
+- **Perzistence přes restart HA:** jízdy i poslední telemetrie se ukládají do `.storage`.
+
+---
+
+## Instalace
+
+### Možnost 1: HACS (doporučeno)
+
+1. Otevři **HACS** v Home Assistantu.
+2. Klikni vpravo nahoře na **⋮ → Vlastní repozitáře (Custom repositories)**.
+3. Vlož URL tohoto repozitáře:
+   ```text
+   https://github.com/YOUR_GITHUB_USER/evdash-ha-integration
+   ```
+4. Vyber kategorii **Integrace (Integration)** a klikni na **Přidat**.
+5. Najdi **evDash HA**, klikni na **Stáhnout (Download)** a **restartuj Home Assistant**.
+
+### Možnost 2: Ruční instalace
+
+1. Zkopíruj složku `custom_components/evdash_ha` do `/config/custom_components/evdash_ha` ve svém Home Assistantu.
+2. Restartuj Home Assistant.
+
+---
+
+## Nastavení vozidla v Home Assistantu
+
+1. Přejdi do **Nastavení → Zařízení a služby → Přidat integraci**.
+2. Vyhledej **evDash HA**.
+3. Vyplň údaje:
+   - **Název vozidla:** např. `Kia EV9`
+   - **ID vozidla:** malá písmena/číslice/podtržítko, např. `ev9` *(vytvoří entity `sensor.evdash_ev9_*`)*
+   - **VIN vozidla (volitelné):** pokud máš jedno auto, můžeš nechat prázdné; u více aut zadej 17znakový VIN každého vozu
+   - **Maximální počet článků:** např. `152` (Kia EV9) nebo `192` (Kia EV6)
+   - **Webhook ID (živá telemetrie):** výchozí `evdash_telemetry`
+   - **Webhook ID (dávkový přenos):** výchozí `evdash_batch`
+4. Pro další vozidlo stačí přidat integraci znovu s jiným **ID vozidla** a jeho **VIN**.
+
+---
+
+## Napojení M5Stack CoreS3 (webhooky)
+
+V konfiguraci firmwaru M5Stack CoreS3 nastav URL svého Home Assistantu:
+
+```cpp
+static const char *HA_LOCAL_URL       = "http://<HA_IP>:8123/api/webhook/evdash_telemetry";
+static const char *HA_LOCAL_BATCH_URL = "http://<HA_IP>:8123/api/webhook/evdash_batch";
+static const char *HA_VERIFY_URL      = "http://<HA_IP>:8123/api/states/sensor.evdash_sync_verify";
+```
+
+### Rychlý test přes `curl`
+
+```bash
+curl -X POST "http://<HA_IP>:8123/api/webhook/evdash_telemetry" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "vin": "YOUR_VEHICLE_VIN",
+    "socPerc": 78.5,
+    "sohPerc": 99.2,
+    "batPowerKw": -10.8,
+    "batVoltage": 612.4,
+    "batPowerAmp": -17.6,
+    "batMinC": 21,
+    "batMaxC": 23,
+    "speedKmh": 0,
+    "gear": "P/N",
+    "odoKm": 12450,
+    "tripKm": 14.25,
+    "chargingOn": true,
+    "ignitionOn": true,
+    "batCellMinV": 4.02,
+    "batCellMaxV": 4.04,
+    "cells": "4.02,4.03,4.04,4.03,4.02,4.03,4.04,4.03",
+    "tireFL_bar": 2.6,
+    "tireFR_bar": 2.6,
+    "tireRL_bar": 2.6,
+    "tireRR_bar": 2.6
+  }'
+```
+
+Očekávaná odpověď: `{"status": "ok", "car_id": "ev9"}`.
+
+---
+
+## Přehled vytvářených entit (pro `car_id = ev9`)
+
+| Entita | Popis |
+| --- | --- |
+| `sensor.evdash_ev9_soc` | Stav nabití baterie (%) |
+| `sensor.evdash_ev9_soh` | Zdraví baterie (%) |
+| `sensor.evdash_ev9_vykon_baterie` | Výkon baterie (kW; záporný = nabíjení/rekuperace) |
+| `sensor.evdash_ev9_proud_baterie` | Proud HV baterie (A) |
+| `sensor.evdash_ev9_napeti_baterie` | Napětí HV baterie (V) |
+| `sensor.evdash_ev9_rozdil_clanku` | Rozdíl mezi nejvyšším a nejnižším článkem (mV) |
+| `sensor.evdash_ev9_clanky_baterie` | Počet článků + atributy `cells`, `mod_temps`, `min_v`, `max_v`, `diff_mv` |
+| `sensor.evdash_ev9_clanek_min_v` / `_max_v` | Nejnižší / nejvyšší napětí článku (V) |
+| `sensor.evdash_ev9_teplota_baterie_min` / `_max` | Min / max teplota baterie (°C) |
+| `sensor.evdash_ev9_ohrev_baterie` / `_vstupni_voda_baterie` | Teplota ohřevu a vstupní vody baterie (°C) |
+| `sensor.evdash_ev9_napeti_12v` / `_12v_soc` / `_12v_proud` | 12V pomocná baterie (V, %, A) |
+| `sensor.evdash_ev9_okamzita_spotreba` / `_prumerna_spotreba_cesty` | Spotřeba (kWh/100 km) |
+| `sensor.evdash_ev9_ujeta_vzdalenost_cesty` / `_odometr` | Trip (km) a odometr (km) |
+| `sensor.evdash_ev9_rychlost` / `_zarazeno` | Rychlost (km/h) a směr (`P/N`, `D`, `R`) |
+| `sensor.evdash_ev9_pneu_{pl,pp,zl,zp}_{tlak,teplota}` | TPMS tlaky (bar) a teploty (°C) všech 4 kol |
+| `sensor.evdash_ev9_dtc_zaznam` | Aktivní DTC chyby (atribut `dtc_count`) |
+| `button.evdash_ev9_vymazat_dtc` | Vymazání uložených DTC záznamů |
+| `binary_sensor.evdash_ev9_nabijeni` | Aktivní nabíjení |
+| `binary_sensor.evdash_ev9_zapalovani` | Aktivní zapalování / OBD spojení |
+| `device_tracker.evdash_ev9_car` | GPS poloha vozidla (včetně `altitude`, `speed_kmh`, `satellites`) |
+| `sensor.trasa_evdash_ev9` | Denní trasa (atributy `useky`, `body`) |
+| `select.ev9_vybrana_jazda` | Výběr uložené jízdy (posledních 30 jízd) |
+| `sensor.ev9_vybrana_jazda` | Detail vybrané jízdy včetně 20m vzorků `points` |
+| `sensor.evdash_sync_verify` | Globální ověření synchronizace pro M5Stack SD frontu |
+
+---
+
+## OTA mirror pro M5Stack CoreS3 (volitelné)
+
+Chceš-li využívat OTA aktualizace firmwaru z lokálního Home Assistantu, vytvoř složku `/config/www/ota/` a nahraj do ní:
+- `ha_firmware.bin` — zkompilovaný firmware z PlatformIO
+- `version.json` — manifest:
+
+```json
+{
+  "version": "2026.12.25-1",
+  "build": 108,
+  "size": 1274128,
+  "sha256": "<sha256-hash-of-ha_firmware.bin>",
+  "url": "http://<HA_IP>:8123/local/ota/ha_firmware.bin",
+  "notes": "Popis změn"
+}
+```
+
+Soubory jsou pak dostupné na `http://<HA_IP>:8123/local/ota/version.json`.
+
+---
+
+## Další návody a ukázky
+
+- [Podrobný český návod (instalace + publikace na GitHub)](docs/INSTALL_CS.md)
+- [Ukázkový Lovelace dashboard (YAML)](docs/LOVELACE_DASHBOARD.yaml)
+
+---
+
+## English Summary
+
+**evDash HA** is a HACS-compatible Home Assistant custom integration for local push EV telemetry from **M5Stack CoreS3 (OBD2 + GPS)** and the **evDash HA Android / Android Auto** app.
+
+- **Install via HACS:** HACS → ⋮ → *Custom repositories* → add this repository URL as category **Integration**, download **evDash HA**, restart Home Assistant.
+- **Configure:** *Settings → Devices & Services → Add Integration → evDash HA*. Enter a vehicle name, slug `car_id` (e.g. `ev9`), optional VIN (for routing multiple cars), and max cell count.
+- **Webhooks:** POST JSON telemetry to `/api/webhook/evdash_telemetry` or batches (`{"batch": [...]}`) to `/api/webhook/evdash_batch`. No cloud services or API keys required.
+- **Included:** 45+ sensors per vehicle (SoC, SoH, HV pack, all cell voltages & delta mV, module temps, 12V battery, TPMS, DTC), GPS tracker, daily route sensor, last 30 trips with 20m samples, and global `sensor.evdash_sync_verify`.
