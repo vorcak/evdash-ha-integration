@@ -190,7 +190,26 @@ Expected response: `{"status": "ok", "car_id": "ev9"}`.
 
 ---
 
-## Optional OTA Mirror for M5Stack CoreS3
+## Automatic Updates (Upstream Channel)
+
+Whenever a new version is released, all users automatically receive one-click update notifications:
+
+1. **Home Assistant Integration (`evdash_ha`) via HACS:**
+   - Every new [GitHub Release](https://github.com/vorcak/evdash-ha-integration/releases) automatically appears in **HACS** for all installed instances.
+2. **M5Stack CoreS3 Firmware via `update.evdash_m5_firmware`:**
+   - Starting with `v1.1.0`, the integration exposes a native **`update.evdash_m5_firmware`** entity that polls the upstream OTA manifest every 6 hours:
+     ```text
+     https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/version.json
+     ```
+   - Clicking **Install** in Home Assistant downloads the firmware binary, **verifies file size and SHA-256 checksum**, and atomically stages it into `/config/www/ota/` so your M5Stack CoreS3 can update over your local network.
+   - *(You can override the OTA manifest URL anytime under Settings → Devices & Services → evDash HA → Configure.)*
+   - *(Note: only secret-free builds are published to `firmware/` — see [`firmware/README.md`](firmware/README.md).)*
+3. **Android App (`evDash HA`):**
+   - Updates are delivered automatically through **Google Play** (Internal Testing).
+
+---
+
+## Manual OTA Mirror for M5Stack CoreS3 (Optional)
 
 To serve firmware OTA updates locally from Home Assistant, place both files in `/config/www/ota/`:
 - `ha_firmware.bin` — compiled PlatformIO firmware binary

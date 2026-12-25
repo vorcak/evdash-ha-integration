@@ -11,18 +11,23 @@ from homeassistant.components import webhook
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
+from homeassistant.helpers.dispatcher import async_dispatcher_send
+
 from .const import (
     CONF_CAR_ID,
     CONF_CAR_NAME,
     CONF_MAX_CELLS,
+    CONF_OTA_MANIFEST_URL,
     CONF_VIN,
     CONF_WEBHOOK_BATCH,
     CONF_WEBHOOK_TELEMETRY,
     DEFAULT_MAX_CELLS,
+    DEFAULT_OTA_MANIFEST_URL,
     DEFAULT_WEBHOOK_BATCH,
     DEFAULT_WEBHOOK_TELEMETRY,
     DOMAIN,
     PLATFORMS,
+    SIGNAL_OTA_UPDATE,
 )
 from .coordinator import EvDashVehicleStore
 
@@ -36,6 +41,8 @@ def _ensure_domain_data(hass: HomeAssistant) -> dict[str, Any]:
             "vehicles": {},          # car_id -> EvDashVehicleStore
             "webhooks": {},          # webhook_id -> set[car_id]
             "verify_created": False,
+            "update_created": False,
+            "ota_manifest_url": DEFAULT_OTA_MANIFEST_URL,
         },
     )
 
@@ -189,6 +196,15 @@ async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> Non
                 )
             ),
         )
+    ota_url = (
+        entry.options.get(
+            CONF_OTA_MANIFEST_URL,
+            entry.data.get(CONF_OTA_MANIFEST_URL, DEFAULT_OTA_MANIFEST_URL),
+        ).strip()
+        or DEFAULT_OTA_MANIFEST_URL
+    )
+    data["ota_manifest_url"] = ota_url
+    async_dispatcher_send(hass, SIGNAL_OTA_UPDATE)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -204,6 +220,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
     wh_tel = entry.data.get(CONF_WEBHOOK_TELEMETRY, DEFAULT_WEBHOOK_TELEMETRY)
     wh_batch = entry.data.get(CONF_WEBHOOK_BATCH, DEFAULT_WEBHOOK_BATCH)
+    ota_url = (
+        entry.options.get(
+            CONF_OTA_MANIFEST_URL,
+            entry.data.get(CONF_OTA_MANIFEST_URL, DEFAULT_OTA_MANIFEST_URL),
+        ).strip()
+        or DEFAULT_OTA_MANIFEST_URL
+    )
+    data["ota_manifest_url"] = ota_url
 
     store = EvDashVehicleStore(hass, car_id, car_name, vin, max_cells)
     await store.async_load()
@@ -230,4 +254,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _unregister_webhook_ref(hass, wh_batch, car_id)
         if not data["vehicles"]:
             data["verify_created"] = False
+            data["update_created"] = False
     return unload_ok

@@ -1,0 +1,29 @@
+{
+  "wifi": [
+    {
+      "ssid": "YOUR_HOME_WIFI",
+      "pass": "YOUR_WIFI_PASSWORD",
+      "home_lan": true
+    },
+    {
+      "ssid": "YOUR_PHONE_HOTSPOT",
+      "pass": "YOUR_HOTSPOT_PASSWORD",
+      "home_lan": false
+    }
+  ],
+  "ha": {
+    "telemetry_url": "http://192.168.1.100:8123/api/webhook/evdash_telemetry",
+    "batch_url": "http://192.168.1.100:8123/api/webhook/evdash_batch",
+    "verify_url": "http://192.168.1.100:8123/api/states/sensor.evdash_sync_verify",
+    "ota_manifest_url": "http://192.168.1.100:8123/local/ota/version.json",
+    "bearer_token": "YOUR_HA_LONG_LIVED_TOKEN"
+  },
+  "wireguard": {
+    "enabled": false,
+    "local_ip": "10.99.0.10",
+    "private_key": "YOUR_WG_PRIVATE_KEY",
+    "endpoint_host": "your.vpn.example.com",
+    "endpoint_port": 51820,
+    "peer_public_key": "YOUR_WG_SERVER_PUBLIC_KEY"
+  }
+}

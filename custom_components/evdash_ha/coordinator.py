@@ -244,9 +244,13 @@ class EvDashVehicleStore:
             if val is not None:
                 self.data[key] = round(val, 3)
 
-        for key in ("gear", "vin", "wifiSsid", "deviceId"):
+        for key in ("gear", "vin", "wifiSsid", "deviceId", "fwVersion"):
             if key in payload and payload[key] is not None:
                 self.data[key] = str(payload[key])
+
+        fw_build = _to_int(payload.get("fwBuild"))
+        if fw_build is not None:
+            self.data["fwBuild"] = fw_build
 
         for key in ("chargingOn", "ignitionOn"):
             if key in payload:

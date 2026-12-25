@@ -10,7 +10,8 @@
           "vin": "VIN vozidla (volitelné, pro rozlišení více aut)",
           "max_cells": "Maximální počet článků baterie",
           "webhook_telemetry": "Webhook ID pro živou telemetrii",
-          "webhook_batch": "Webhook ID pro dávkový přenos (batch)"
+          "webhook_batch": "Webhook ID pro dávkový přenos (batch)",
+          "ota_manifest_url": "URL OTA manifestu firmwaru M5Stack (version.json)"
         }
       }
     },
@@ -29,7 +30,8 @@
         "data": {
           "car_name": "Název vozidla",
           "vin": "VIN vozidla (volitelné)",
-          "max_cells": "Maximální počet článků baterie"
+          "max_cells": "Maximální počet článků baterie",
+          "ota_manifest_url": "URL OTA manifestu firmwaru M5Stack (version.json)"
         }
       }
     }

@@ -15,10 +15,12 @@ from .const import (
     CONF_CAR_ID,
     CONF_CAR_NAME,
     CONF_MAX_CELLS,
+    CONF_OTA_MANIFEST_URL,
     CONF_VIN,
     CONF_WEBHOOK_BATCH,
     CONF_WEBHOOK_TELEMETRY,
     DEFAULT_MAX_CELLS,
+    DEFAULT_OTA_MANIFEST_URL,
     DEFAULT_WEBHOOK_BATCH,
     DEFAULT_WEBHOOK_TELEMETRY,
     DOMAIN,
@@ -45,6 +47,10 @@ class EvDashConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             max_cells = int(user_input.get(CONF_MAX_CELLS, DEFAULT_MAX_CELLS))
             wh_tel = user_input.get(CONF_WEBHOOK_TELEMETRY, "").strip()
             wh_batch = user_input.get(CONF_WEBHOOK_BATCH, "").strip()
+            ota_url = (
+                user_input.get(CONF_OTA_MANIFEST_URL, "").strip()
+                or DEFAULT_OTA_MANIFEST_URL
+            )
 
             if not CAR_ID_RE.match(car_id):
                 errors[CONF_CAR_ID] = "invalid_car_id"
@@ -64,6 +70,7 @@ class EvDashConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_MAX_CELLS: max_cells,
                         CONF_WEBHOOK_TELEMETRY: wh_tel,
                         CONF_WEBHOOK_BATCH: wh_batch,
+                        CONF_OTA_MANIFEST_URL: ota_url,
                     },
                 )
 
@@ -79,6 +86,9 @@ class EvDashConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_WEBHOOK_TELEMETRY, default=DEFAULT_WEBHOOK_TELEMETRY
                 ): str,
                 vol.Required(CONF_WEBHOOK_BATCH, default=DEFAULT_WEBHOOK_BATCH): str,
+                vol.Optional(
+                    CONF_OTA_MANIFEST_URL, default=DEFAULT_OTA_MANIFEST_URL
+                ): str,
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -109,6 +119,10 @@ class EvDashOptionsFlow(config_entries.OptionsFlow):
                     CONF_CAR_NAME: user_input[CONF_CAR_NAME].strip(),
                     CONF_VIN: user_input.get(CONF_VIN, "").strip().upper(),
                     CONF_MAX_CELLS: int(user_input[CONF_MAX_CELLS]),
+                    CONF_OTA_MANIFEST_URL: (
+                        user_input.get(CONF_OTA_MANIFEST_URL, "").strip()
+                        or DEFAULT_OTA_MANIFEST_URL
+                    ),
                 },
             )
 
@@ -121,6 +135,10 @@ class EvDashOptionsFlow(config_entries.OptionsFlow):
         cur_cells = self._entry.options.get(
             CONF_MAX_CELLS, self._entry.data.get(CONF_MAX_CELLS, DEFAULT_MAX_CELLS)
         )
+        cur_ota = self._entry.options.get(
+            CONF_OTA_MANIFEST_URL,
+            self._entry.data.get(CONF_OTA_MANIFEST_URL, DEFAULT_OTA_MANIFEST_URL),
+        )
 
         schema = vol.Schema(
             {
@@ -129,6 +147,7 @@ class EvDashOptionsFlow(config_entries.OptionsFlow):
                 vol.Required(CONF_MAX_CELLS, default=cur_cells): vol.All(
                     vol.Coerce(int), vol.Range(min=64, max=256)
                 ),
+                vol.Optional(CONF_OTA_MANIFEST_URL, default=cur_ota): str,
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

@@ -10,7 +10,8 @@
           "vin": "Vehicle VIN (optional, used to route multiple vehicles)",
           "max_cells": "Maximum battery cell count",
           "webhook_telemetry": "Live telemetry webhook ID",
-          "webhook_batch": "Batch telemetry webhook ID"
+          "webhook_batch": "Batch telemetry webhook ID",
+          "ota_manifest_url": "M5Stack firmware OTA manifest URL (version.json)"
         }
       }
     },
@@ -29,7 +30,8 @@
         "data": {
           "car_name": "Vehicle Name",
           "vin": "Vehicle VIN (optional)",
-          "max_cells": "Maximum battery cell count"
+          "max_cells": "Maximum battery cell count",
+          "ota_manifest_url": "M5Stack firmware OTA manifest URL (version.json)"
         }
       }
     }

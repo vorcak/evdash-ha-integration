@@ -188,7 +188,26 @@ Očekávaná odpověď: `{"status": "ok", "car_id": "ev9"}`.
 
 ---
 
-## OTA mirror pro M5Stack CoreS3 (volitelné)
+## Automatické aktualizace (od autora)
+
+Jakmile vyjde nová verze, všichni uživatelé dostanou možnost aktualizace jedním kliknutím:
+
+1. **Home Assistant integrace (`evdash_ha`) přes HACS:**
+   - Každé nové vydání publikované v [GitHub Releases](https://github.com/vorcak/evdash-ha-integration/releases) se všem automaticky objeví přímo v **HACS** k aktualizaci.
+2. **Firmware M5Stack CoreS3 přes `update.evdash_m5_firmware`:**
+   - Integrace od verze `v1.1.0` vytváří nativní entitu **`update.evdash_m5_firmware`**, která každých 6 hodin kontroluje veřejný OTA manifest:
+     ```text
+     https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/version.json
+     ```
+   - Po kliknutí na **Instalovat** v Home Assistantu stáhne novou binárku, **ověří její velikost a SHA-256 kontrolní součet** a bezpečně ji připraví do `/config/www/ota/` — tvoje M5Stack CoreS3 si ji následně stáhne lokálně z tvého HA.
+   - *(URL OTA manifestu lze kdykoli změnit v nastavení integrace: Nastavení → Zařízení a služby → evDash HA → Konfigurovat.)*
+   - *(Poznámka: do veřejného kanálu `firmware/` se publikují pouze čisté buildy bez osobních údajů — viz [`firmware/README.md`](firmware/README.md).)*
+3. **Android aplikace `evDash HA`:**
+   - Aktualizace chodí automaticky přes **Google Play** (Interní testování).
+
+---
+
+## OTA mirror pro M5Stack CoreS3 (ruční varianta)
 
 Chceš-li využívat OTA aktualizace firmwaru z lokálního Home Assistantu, vytvoř složku `/config/www/ota/` a nahraj do ní:
 - `ha_firmware.bin` — zkompilovaný firmware z PlatformIO
