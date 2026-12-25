@@ -21,6 +21,29 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 
 ---
 
+## Potřebný hardware
+
+Pro sběr živé telemetrie a GPS dat z auta do Home Assistantu potřebuješ:
+
+| Komponenta | Doporučený model | Poznámka |
+| --- | --- | --- |
+| **Řídicí jednotka s displejem** | **M5Stack CoreS3** *(ESP32-S3)* | 2" dotykový displej, Wi-Fi 2,4 GHz, BLE 5.0, slot na microSD |
+| **GPS modul** | **M5Stack GPS Unit v2.1 (ATGM336H-6N)** | Připojení přes Grove kabel do **Port C (UART)** — firmware automaticky detekuje piny (`17/18` nebo `43/44`) i rychlost (`9600 / 38400 / 115200`) |
+| **OBD2 adaptér (BLE)** | **vLinker MC+ BLE**, **vLinker FD+ BLE** nebo **Vgate iCar Pro BLE 4.0** | Podporované GATT profily: `18F0`, `E781`, `FFF0` + generický fallback |
+| **microSD karta** *(doporučeno)* | 4–32 GB, naformátovaná na **FAT32** | Offline fronta při výpadku Wi-Fi, 24h ověřená záloha a CSV log jízd |
+| **Napájení v autě** | USB-C adaptér (5 V / 1–2 A) | Trvalé nebo spínané napájení podle preferencí |
+| **Android telefon** *(volitelně)* | Aplikace **evDash HA** | Živý BLE/UDP náhled, Android Auto, BLE→HA bridge přes mobilní data |
+
+> **Důležité:** ESP32-S3 podporuje pouze **Bluetooth Low Energy (BLE 4.0 / 5.0)**. Staré levné adaptéry **ELM327 s Bluetooth Classic (BT 2.0/3.0)** nebudou s M5Stack CoreS3 fungovat.
+
+### Zapojení
+1. **OBD2 adaptér** zasuň do diagnostické zásuvky vozu (OBD-II).
+2. **M5Stack GPS Unit v2.1** připoj dodaným Grove kabelem do portu **Port C** na M5Stack CoreS3 *(napájení externího portu zapíná firmware automaticky)*.
+3. **microSD kartu (FAT32)** vlož do slotu v M5Stack CoreS3.
+4. **M5Stack CoreS3** napájej přes USB-C v autě (při prvním spuštění se spáruje s nejbližším BLE OBD2 adaptérem; ruční přepárování je na 3. obrazovce tlačítkem **Pair OBD**).
+
+---
+
 ## Instalace
 
 ### Možnost 1: HACS (doporučeno)
@@ -163,6 +186,7 @@ Soubory jsou pak dostupné na `http://<HA_IP>:8123/local/ota/version.json`.
 
 **evDash HA** is a HACS-compatible Home Assistant custom integration for local push EV telemetry from **M5Stack CoreS3 (OBD2 + GPS)** and the **evDash HA Android / Android Auto** app.
 
+- **Hardware:** **M5Stack CoreS3** (ESP32-S3) + **M5Stack GPS Unit v2.1 (ATGM336H-6N)** (Grove Port C, auto-detected pins/baud) + **BLE OBD2 adapter** (**vLinker MC+/FD+ BLE** or **Vgate iCar Pro BLE 4.0** — classic BT 2.0/3.0 ELM327 is *not* supported by ESP32-S3) + FAT32 microSD card for offline queue/backup + USB-C power (5 V / 1–2 A).
 - **Install via HACS:** HACS → ⋮ → *Custom repositories* → add this repository URL as category **Integration**, download **evDash HA**, restart Home Assistant.
 - **Configure:** *Settings → Devices & Services → Add Integration → evDash HA*. Enter a vehicle name, slug `car_id` (e.g. `ev9`), optional VIN (for routing multiple cars), and max cell count.
 - **Webhooks:** POST JSON telemetry to `/api/webhook/evdash_telemetry` or batches (`{"batch": [...]}`) to `/api/webhook/evdash_batch`. No cloud services or API keys required.

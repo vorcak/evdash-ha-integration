@@ -4,6 +4,17 @@ Tento návod pokrývá jak **nahrání tohoto repozitáře na tvůj GitHub** (ab
 
 ---
 
+## 0. Potřebný hardware (checklist)
+
+- [ ] **M5Stack CoreS3** (ESP32-S3, Wi-Fi 2,4 GHz + BLE 5.0)
+- [ ] **M5Stack GPS Unit v2.1 (ATGM336H-6N)** + Grove kabel do **Port C (UART)**
+- [ ] **BLE OBD2 adaptér** — **vLinker MC+ BLE**, **vLinker FD+ BLE** nebo **Vgate iCar Pro BLE 4.0** *(pozor: staré BT Classic ELM327 nefungují s ESP32-S3)*
+- [ ] **microSD karta (FAT32)** pro offline frontu, 24h ověřenou zálohu a CSV log jízd
+- [ ] **USB-C napájení v autě** (5 V / 1–2 A)
+- [ ] *(Volitelně)* Android telefon s aplikací **evDash HA** (Android Auto + BLE→HA bridge)
+
+---
+
 ## 1. Jak nahrát integraci na GitHub
 
 1. Přihlas se na [github.com](https://github.com) a vytvoř nový **veřejný (Public)** repozitář, např. `evdash-ha-integration`.
