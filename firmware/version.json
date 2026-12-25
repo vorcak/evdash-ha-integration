@@ -1,0 +1,8 @@
+{
+    "version":  "2026.12.25-2",
+    "build":  109,
+    "size":  1319056,
+    "sha256":  "3f31907f8888e1146852ea48d185c4680b7bc760e3d30a481a4ec8319c3d9f14",
+    "url":  "https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/ha_firmware.bin",
+    "notes":  "Public release with evDash-M5-Setup Wi-Fi captive portal, SD config.json support, and touch/Wi-Fi/OTA fixes"
+}
