@@ -4,6 +4,8 @@
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.6%2B-blue.svg)](https://www.home-assistant.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+🇨🇿 **Čeština** | 🇬🇧 [English](README.en.md)
+
 Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijímá živou OBD2 a GPS telemetrii z **M5Stack CoreS3** (a volitelně přes BLE bridge z Android aplikace **evDash HA / Android Auto**) přímo přes lokální webhooky — **bez cloudu, bez registrace, s podporou více vozidel přes VIN**.
 
 ---
@@ -199,6 +201,8 @@ Soubory jsou pak dostupné na `http://<HA_IP>:8123/local/ota/version.json`.
 ---
 
 ## English Summary
+
+> **[Full English documentation, required hardware & translated screenshots → README.en.md](README.en.md)**
 
 **evDash HA** is a HACS-compatible Home Assistant custom integration for local push EV telemetry from **M5Stack CoreS3 (OBD2 + GPS)** and the **evDash HA Android / Android Auto** app.
 
