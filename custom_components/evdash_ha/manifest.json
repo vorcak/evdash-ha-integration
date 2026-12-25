@@ -1,11 +1,13 @@
 {
   "domain": "evdash_ha",
   "name": "evDash HA",
-  "version": "1.1.0",
+  "categories": ["car", "sensor"],
+  "codeowners": ["@vorcak"],
   "config_flow": true,
-  "iot_class": "local_push",
   "dependencies": ["webhook"],
   "documentation": "https://github.com/vorcak/evdash-ha-integration",
+  "integration_type": "device",
+  "iot_class": "local_push",
   "issue_tracker": "https://github.com/vorcak/evdash-ha-integration/issues",
-  "codeowners": []
+  "version": "1.1.0"
 }
