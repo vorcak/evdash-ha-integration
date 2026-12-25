@@ -113,15 +113,24 @@ Pro sběr živé telemetrie a GPS dat z auta do Home Assistantu potřebuješ:
 
 ---
 
-## Napojení M5Stack CoreS3 (webhooky)
+## Napojení M5Stack CoreS3 (Wi-Fi Setup Portal & webhooky)
 
-V konfiguraci firmwaru M5Stack CoreS3 nastav URL svého Home Assistantu:
+Veřejný firmware (od verze `2026.12.25-2`, build `109`) **neobsahuje žádná hardcoded hesla** — nastavuje se pohodlně bez kompilace a nastavení zůstane uložené v NVS paměti přes všechny budoucí OTA aktualizace:
 
-```cpp
-static const char *HA_LOCAL_URL       = "http://<HA_IP>:8123/api/webhook/evdash_telemetry";
-static const char *HA_LOCAL_BATCH_URL = "http://<HA_IP>:8123/api/webhook/evdash_batch";
-static const char *HA_VERIFY_URL      = "http://<HA_IP>:8123/api/states/sensor.evdash_sync_verify";
-```
+### Způsob 1: Webový Wi-Fi Setup Portal (doporučeno)
+1. Při prvním spuštění (nebo kdykoli stisknutím tlačítka **`WiFi Setup`** na 4. obrazovce) M5Stack vytvoří vlastní Wi-Fi síť **`evDash-M5-Setup`**.
+2. Připoj se k ní z telefonu a otevři **`http://192.168.4.1`** *(u většiny telefonů se stránka otevře automaticky)*.
+3. Vyplň až **3 Wi-Fi sítě** (domácí síť, hotspot v mobilu apod.), **URL svého Home Assistantu** (`http://<HA_IP>:8123`), volitelný **HA Bearer token** (pro ověření SD zálohy `sensor.evdash_sync_verify`) a případně **WireGuard VPN**.
+4. Klikni na **Save & Reboot** — M5Stack vše uloží do NVS a restartuje se.
+
+### Způsob 2: Soubor `/config.json` na microSD kartě
+1. Zkopíruj šablonu [`firmware/config.example.json`](firmware/config.example.json) na microSD kartu (FAT32) jako `/config.json` a doplň své údaje.
+2. Při startu M5Stack soubor automaticky načte a uloží do NVS.
+
+### Používané endpointy
+- `POST http://<HA_IP>:8123/api/webhook/evdash_telemetry`
+- `POST http://<HA_IP>:8123/api/webhook/evdash_batch`
+- `GET  http://<HA_IP>:8123/api/states/sensor.evdash_sync_verify`
 
 ### Rychlý test přes `curl`
 

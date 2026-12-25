@@ -113,15 +113,24 @@ To collect live vehicle telemetry and GPS data into Home Assistant, you need:
 
 ---
 
-## Connecting M5Stack CoreS3 (Webhooks)
+## Connecting M5Stack CoreS3 (Wi-Fi Setup Portal & Webhooks)
 
-Configure your Home Assistant URL in the M5Stack CoreS3 firmware:
+The public firmware (starting with `2026.12.25-2`, build `109`) contains **no hardcoded credentials** — configure everything without compiling, and settings persist across all future OTA updates in NVS:
 
-```cpp
-static const char *HA_LOCAL_URL       = "http://<HA_IP>:8123/api/webhook/evdash_telemetry";
-static const char *HA_LOCAL_BATCH_URL = "http://<HA_IP>:8123/api/webhook/evdash_batch";
-static const char *HA_VERIFY_URL      = "http://<HA_IP>:8123/api/states/sensor.evdash_sync_verify";
-```
+### Method 1: Built-in Web Setup Portal (recommended)
+1. On first boot (or anytime by tapping **`WiFi Setup`** on screen 4), M5Stack starts an open Wi-Fi hotspot named **`evDash-M5-Setup`**.
+2. Connect your phone and open **`http://192.168.4.1`** *(opens automatically on most phones)*.
+3. Enter up to **3 Wi-Fi networks** (home Wi-Fi, phone hotspot, etc.), your **Home Assistant URL** (`http://<HA_IP>:8123`), optional **HA Long-Lived Token** (for `sensor.evdash_sync_verify` SD backup verification), and optional **WireGuard VPN**.
+4. Tap **Save & Reboot** — settings are saved to NVS and the device reboots.
+
+### Method 2: `/config.json` on the microSD Card
+1. Copy [`firmware/config.example.json`](firmware/config.example.json) to the root of your FAT32 microSD card as `/config.json` and fill in your values.
+2. On boot, M5Stack imports the file automatically and saves it to NVS.
+
+### Webhook Endpoints Used
+- `POST http://<HA_IP>:8123/api/webhook/evdash_telemetry`
+- `POST http://<HA_IP>:8123/api/webhook/evdash_batch`
+- `GET  http://<HA_IP>:8123/api/states/sensor.evdash_sync_verify`
 
 ### Quick Test via `curl`
 
