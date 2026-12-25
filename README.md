@@ -26,6 +26,22 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 
 ---
 
+## Android aplikace evDash HA & Android Auto
+
+![Android aplikace evDash HA](docs/screenshots/android-app-cz.png)
+
+- **Stažení (Google Play – Interní testování):** https://play.google.com/apps/internaltest/4700700751167789477
+  *(Aplikace je aktuálně v režimu **Interního testování** na Google Play. Chceš-li přidat svůj Google účet mezi testery, otevři prosím [Issue na GitHubu](https://github.com/vorcak/evdash-ha-integration/issues).)*
+- **Plná podpora Android Auto:** instalace přímo z Google Play automaticky aktivuje zobrazení v autě bez nutnosti zapínat vývojářský režim.
+- **Hlavní funkce:**
+  - Přímé OAuth2 přihlášení do Home Assistantu a živé aktualizace přes WebSocket
+  - Přímý příjem živých dat z **M5Stack CoreS3** přes **BLE** a lokální **Wi-Fi UDP** (i bez dostupného HA)
+  - **BLE→HA bridge** přes mobilní data (4G/5G), když M5Stack nemá vlastní Wi-Fi
+  - Vestavěný per-app **WireGuard VPN** tunel pro bezpečný přístup k domácímu HA odkudkoliv
+  - Přehled více aut (`EV9b`, `EV9c`, `EV6`), graf všech článků + Δ mV, 20m grafy jízd, mapa na OpenStreetMap a ovládání zámku/klimatizace/nabíjení
+
+---
+
 ## Co integrace umí
 
 - **Lokální Push webhooky (bez cloudu):**

@@ -65,6 +65,7 @@ Open **Developer Tools → States** and search for `sensor.evdash_ev9_soc` — i
 
 - **M5Stack CoreS3:** sends live records to `http://<HA_IP>:8123/api/webhook/evdash_telemetry` and offline batches to `http://<HA_IP>:8123/api/webhook/evdash_batch`. Before pruning SD backup rows, it verifies `sensor.evdash_sync_verify`.
 - **evDash HA Android app:** connects via OAuth2 directly to your Home Assistant (locally or over WireGuard VPN) and reads these exact entity IDs (`sensor.evdash_<id>_*`, `sensor.trasa_evdash_<id>`, `sensor.<id>_vybrana_jazda`, `device_tracker.evdash_<id>_car`).
+  - **Google Play link (Internal Testing):** https://play.google.com/apps/internaltest/4700700751167789477 *(installing from Google Play enables Android Auto automatically; to request tester access, open an [issue on GitHub](https://github.com/vorcak/evdash-ha-integration/issues)).*
 - **Multiple vehicles:** if you use more than one vehicle (e.g. `ev9b`, `ev9c`, `ev6`), add the **evDash HA** integration once for each vehicle with its own `car_id` and `vin`.
 
 ---

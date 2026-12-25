@@ -26,6 +26,22 @@ Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 
 
 ---
 
+## Android App (evDash HA) & Android Auto
+
+![evDash HA Android app](docs/screenshots/en/android-app-en.png)
+
+- **Download (Google Play – Internal Testing):** https://play.google.com/apps/internaltest/4700700751167789477
+  *(The app is currently distributed via **Google Play Internal Testing**. To request access for your Google account, please open an [issue on GitHub](https://github.com/vorcak/evdash-ha-integration/issues).)*
+- **Native Android Auto support:** installing from Google Play enables the app in Android Auto automatically without developer mode.
+- **Key features:**
+  - Direct Home Assistant OAuth2 login with real-time WebSocket updates
+  - Direct live telemetry from **M5Stack CoreS3** over **BLE** and local **Wi-Fi UDP** (works even when HA is offline)
+  - **BLE→HA bridge** over mobile data (4G/5G) when M5Stack has no Wi-Fi connection
+  - Built-in per-app **WireGuard VPN** tunnel for secure remote access to your home HA server
+  - Multi-vehicle dashboard (`EV9b`, `EV9c`, `EV6`), full cell voltage bar chart + Δ mV, 20m trip charts, OpenStreetMap routes, and quick lock/climate/charging controls
+
+---
+
 ## Features
 
 - **Local Push Webhooks (no cloud):**
