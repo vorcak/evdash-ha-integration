@@ -1,4 +1,4 @@
-"""Persistent data store and telemetry processor for evDash HA."""
+"""Persistent data store and telemetry processor for evDash Kia/Hyundai."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""evDash HA custom integration setup and webhook routing."""
+"""evDash Kia/Hyundai custom integration setup and webhook routing."""
 
 from __future__ import annotations
 
@@ -211,14 +211,14 @@ def _register_webhook(
         webhook.async_register(
             hass,
             DOMAIN,
-            f"evDash HA ({'batch' if is_batch else 'telemetry'})",
+            f"evDash Kia/Hyundai ({'batch' if is_batch else 'telemetry'})",
             webhook_id,
             handler,
             local_only=False,
             allowed_methods=["POST"],
         )
         wh_map[webhook_id] = set()
-        _LOGGER.info("Registered evDash HA webhook: /api/webhook/%s", webhook_id)
+        _LOGGER.info("Registered evDash Kia/Hyundai webhook: /api/webhook/%s", webhook_id)
     wh_map[webhook_id].add(car_id)
 
 
@@ -232,7 +232,7 @@ def _unregister_webhook_ref(hass: HomeAssistant, webhook_id: str, car_id: str) -
     if not refs:
         webhook.async_unregister(hass, webhook_id)
         wh_map.pop(webhook_id, None)
-        _LOGGER.info("Unregistered evDash HA webhook: /api/webhook/%s", webhook_id)
+        _LOGGER.info("Unregistered evDash Kia/Hyundai webhook: /api/webhook/%s", webhook_id)
 
 
 async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -261,7 +261,7 @@ async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> Non
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up an evDash HA vehicle from a config entry."""
+    """Set up an evDash Kia/Hyundai vehicle from a config entry."""
     data = _ensure_domain_data(hass)
     car_id = entry.data[CONF_CAR_ID]
     car_name = entry.options.get(CONF_CAR_NAME, entry.data.get(CONF_CAR_NAME, car_id))
@@ -295,7 +295,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Unload an evDash HA vehicle config entry."""
+    """Unload an evDash Kia/Hyundai vehicle config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         data = _ensure_domain_data(hass)

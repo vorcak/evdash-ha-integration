@@ -1,4 +1,4 @@
-"""Sensor entities for evDash HA."""
+"""Sensor entities for evDash Kia/Hyundai."""
 
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def _device_info(store: EvDashVehicleStore) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, store.car_id)},
         name=f"evDash {store.car_name}",
-        manufacturer="evDash HA",
+        manufacturer="evDash Kia/Hyundai",
         model="M5Stack CoreS3 OBD2",
     )
 
@@ -126,7 +126,7 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up evDash HA sensors for a vehicle."""
+    """Set up evDash Kia/Hyundai sensors for a vehicle."""
     data = hass.data[DOMAIN]
     car_id = entry.data[CONF_CAR_ID]
     store: EvDashVehicleStore = data["vehicles"][car_id]
@@ -144,7 +144,7 @@ async def async_setup_entry(
 
 
 class EvDashSensor(SensorEntity):
-    """Telemetry sensor for an evDash HA vehicle."""
+    """Telemetry sensor for an evDash Kia/Hyundai vehicle."""
 
     _attr_has_entity_name = False
     _attr_should_poll = False

@@ -1,4 +1,4 @@
-"""Select entity for choosing stored evDash HA trips."""
+"""Select entity for choosing stored evDash Kia/Hyundai trips."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up evDash HA trip selector."""
+    """Set up evDash Kia/Hyundai trip selector."""
     car_id = entry.data[CONF_CAR_ID]
     store: EvDashVehicleStore = hass.data[DOMAIN]["vehicles"][car_id]
     async_add_entities([EvDashTripSelect(store)])
@@ -39,7 +39,7 @@ class EvDashTripSelect(SelectEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, store.car_id)},
             name=f"evDash {store.car_name}",
-            manufacturer="evDash HA",
+            manufacturer="evDash Kia/Hyundai",
             model="M5Stack CoreS3 OBD2",
         )
 

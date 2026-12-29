@@ -1,4 +1,4 @@
-"""Device tracker entity for evDash HA."""
+"""Device tracker entity for evDash Kia/Hyundai."""
 
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up evDash HA GPS device tracker."""
+    """Set up evDash Kia/Hyundai GPS device tracker."""
     car_id = entry.data[CONF_CAR_ID]
     store: EvDashVehicleStore = hass.data[DOMAIN]["vehicles"][car_id]
     async_add_entities([EvDashDeviceTracker(store)])
 
 
 class EvDashDeviceTracker(TrackerEntity):
-    """GPS tracker for an evDash HA vehicle."""
+    """GPS tracker for an evDash Kia/Hyundai vehicle."""
 
     _attr_has_entity_name = False
     _attr_should_poll = False
@@ -41,7 +41,7 @@ class EvDashDeviceTracker(TrackerEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, store.car_id)},
             name=f"evDash {store.car_name}",
-            manufacturer="evDash HA",
+            manufacturer="evDash Kia/Hyundai",
             model="M5Stack CoreS3 OBD2",
         )
 

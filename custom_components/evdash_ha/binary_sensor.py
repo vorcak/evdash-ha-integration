@@ -1,4 +1,4 @@
-"""Binary sensor entities for evDash HA."""
+"""Binary sensor entities for evDash Kia/Hyundai."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up evDash HA binary sensors."""
+    """Set up evDash Kia/Hyundai binary sensors."""
     car_id = entry.data[CONF_CAR_ID]
     store: EvDashVehicleStore = hass.data[DOMAIN]["vehicles"][car_id]
     async_add_entities(
@@ -45,7 +45,7 @@ async def async_setup_entry(
 
 
 class EvDashBinarySensor(BinarySensorEntity):
-    """Binary status sensor for an evDash HA vehicle."""
+    """Binary status sensor for an evDash Kia/Hyundai vehicle."""
 
     _attr_has_entity_name = False
     _attr_should_poll = False
@@ -67,7 +67,7 @@ class EvDashBinarySensor(BinarySensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, store.car_id)},
             name=f"evDash {store.car_name}",
-            manufacturer="evDash HA",
+            manufacturer="evDash Kia/Hyundai",
             model="M5Stack CoreS3 OBD2",
         )
 

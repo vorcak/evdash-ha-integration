@@ -1,8 +1,8 @@
-# Step-by-Step Installation Guide (evDash HA)
+# Step-by-Step Installation Guide (evDash Kia/Hyundai)
 
 🇨🇿 [Český návod](INSTALL_CS.md) | 🇬🇧 **English**
 
-This guide covers installing the **evDash HA** custom integration into Home Assistant, testing the webhook, and connecting an **M5Stack CoreS3** and the **evDash HA** Android app.
+This guide covers installing the **evDash Kia/Hyundai** custom integration into Home Assistant, testing the webhook, and connecting an **M5Stack CoreS3** and the **evDash Kia/Hyundai** Android app.
 
 ---
 
@@ -13,7 +13,7 @@ This guide covers installing the **evDash HA** custom integration into Home Assi
 - [ ] **BLE OBD2 adapter** — **vLinker MC+ BLE**, **vLinker FD+ BLE**, or **Vgate iCar Pro BLE 4.0** *(classic BT 2.0/3.0 ELM327 adapters do not work with ESP32-S3)*
 - [ ] **microSD card (FAT32)** for offline queue, 24h verified backup, and CSV trip log
 - [ ] **In-car USB-C power** (5 V / 1–2 A)
-- [ ] *(Optional)* Android phone with the **evDash HA** app (Android Auto + BLE→HA bridge)
+- [ ] *(Optional)* Android phone with the **evDash Kia/Hyundai** app (Android Auto + BLE→HA bridge)
 
 ---
 
@@ -23,7 +23,7 @@ This guide covers installing the **evDash HA** custom integration into Home Assi
 1. Open **HACS** in Home Assistant.
 2. Click **⋮ → Custom repositories** in the top-right corner.
 3. Add repository URL `https://github.com/vorcak/evdash-ha-integration`, select category **Integration**, and click **Add**.
-4. Find **evDash HA** → **Download**.
+4. Find **evDash Kia/Hyundai** → **Download**.
 5. **Restart Home Assistant** (*Developer Tools → Restart*).
 
 ### Manual Installation (without HACS)
@@ -36,7 +36,7 @@ This guide covers installing the **evDash HA** custom integration into Home Assi
 ## 2. Add Your Vehicle
 
 1. Go to **Settings → Devices & Services → Add Integration**.
-2. Search for **evDash HA**.
+2. Search for **evDash Kia/Hyundai**.
 3. Enter:
    - **Vehicle Name:** e.g. `Kia EV9`
    - **Vehicle ID:** lowercase slug, e.g. `ev9` (no spaces or accents)
@@ -64,9 +64,9 @@ Open **Developer Tools → States** and search for `sensor.evdash_ev9_soc` — i
 ## 4. Connect M5Stack CoreS3 & Android App
 
 - **M5Stack CoreS3:** sends live records to `http://<HA_IP>:8123/api/webhook/evdash_telemetry` and offline batches to `http://<HA_IP>:8123/api/webhook/evdash_batch`. Before pruning SD backup rows, it verifies `sensor.evdash_sync_verify`.
-- **evDash HA Android app:** connects via OAuth2 directly to your Home Assistant (locally or over WireGuard VPN) and reads these exact entity IDs (`sensor.evdash_<id>_*`, `sensor.trasa_evdash_<id>`, `sensor.<id>_vybrana_jazda`, `device_tracker.evdash_<id>_car`).
+- **evDash Kia/Hyundai Android app:** connects via OAuth2 directly to your Home Assistant (locally or over WireGuard VPN) and reads these exact entity IDs (`sensor.evdash_<id>_*`, `sensor.trasa_evdash_<id>`, `sensor.<id>_vybrana_jazda`, `device_tracker.evdash_<id>_car`).
   - **Google Play link (Internal Testing):** https://play.google.com/apps/internaltest/4700700751167789477 *(installing from Google Play enables Android Auto automatically; to request tester access, open an [issue on GitHub](https://github.com/vorcak/evdash-ha-integration/issues)).*
-- **Multiple vehicles:** if you use more than one vehicle (e.g. `ev9b`, `ev9c`, `ev6`), add the **evDash HA** integration once for each vehicle with its own `car_id` and `vin`.
+- **Multiple vehicles:** if you use more than one vehicle (e.g. `ev9b`, `ev9c`, `ev6`), add the **evDash Kia/Hyundai** integration once for each vehicle with its own `car_id` and `vin`.
 
 ---
 

@@ -1,4 +1,4 @@
-"""Constants for the evDash HA custom integration."""
+"""Constants for the evDash Kia/Hyundai custom integration."""
 
 DOMAIN = "evdash_ha"
 PLATFORMS = ["sensor", "binary_sensor", "device_tracker", "select", "button", "update"]

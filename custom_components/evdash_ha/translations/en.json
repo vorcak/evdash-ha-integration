@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Add evDash HA Vehicle",
-        "description": "Configure a vehicle to receive local OBD2 telemetry from M5Stack CoreS3 or the evDash HA Android app via Home Assistant webhooks.",
+        "title": "Add evDash Kia/Hyundai Vehicle",
+        "description": "Configure a vehicle to receive local OBD2 telemetry from M5Stack CoreS3 or the evDash Kia/Hyundai Android app via Home Assistant webhooks.",
         "data": {
           "car_name": "Vehicle Name (e.g. Kia EV9)",
           "car_id": "Vehicle ID (lowercase letters, digits, _, e.g. ev9)",
@@ -26,7 +26,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Edit evDash HA Vehicle",
+        "title": "Edit evDash Kia/Hyundai Vehicle",
         "data": {
           "car_name": "Vehicle Name",
           "vin": "Vehicle VIN (optional)",

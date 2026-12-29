@@ -1,4 +1,4 @@
-# evDash HA — Home Assistant Custom Integration
+# evDash Kia/Hyundai — Home Assistant Custom Integration
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.6%2B-blue.svg)](https://www.home-assistant.io/)
@@ -6,7 +6,7 @@
 
 🇨🇿 [Čeština](README.md) | 🇬🇧 **English**
 
-Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 and GPS telemetry from **M5Stack CoreS3** (and optionally via BLE bridge from the **evDash HA Android / Android Auto** app) directly over local webhooks — **no cloud, no account required, multi-vehicle routing by VIN**.
+Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 and GPS telemetry from **M5Stack CoreS3** (and optionally via BLE bridge from the **evDash Kia/Hyundai Android / Android Auto** app) directly over local webhooks — **no cloud, no account required, multi-vehicle routing by VIN**.
 
 ---
 
@@ -26,9 +26,9 @@ Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 
 
 ---
 
-## Android App (evDash HA) & Android Auto
+## Android App (evDash Kia/Hyundai) & Android Auto
 
-![evDash HA Android app](docs/screenshots/en/android-app-en.png)
+![evDash Kia/Hyundai Android app](docs/screenshots/en/android-app-en.png)
 
 - **Download (Google Play – Internal Testing):** https://play.google.com/apps/internaltest/4700700751167789477
   *(The app is currently distributed via **Google Play Internal Testing**. To request access for your Google account, please open an [issue on GitHub](https://github.com/vorcak/evdash-ha-integration/issues).)*
@@ -49,7 +49,7 @@ Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 
   - `POST /api/webhook/evdash_batch` — offline batch upload (`{"batch": [...]}`)
 - **Multi-Car Support:** automatically routes incoming records by **VIN** (or `carId`), including strict **M5-only `last_vin` fallback** (`deviceId == "cores3-ha"`) to keep routing packets to the last known M5 vehicle when VIN cannot be read from OBD.
 - **45+ Entities per Vehicle:** SoC, SoH, HV voltage/current/power, **all individual cell voltages + delta mV** (0V cells are never published), module & heater temperatures, 12V auxiliary battery, 4-wheel TPMS pressures and temperatures, net consumption (subtracting regeneration), range/odometer, motor RPMs, cumulative energy, charging/ignition states, DTC codes + clear button.
-- **Routes & 20m Trip Charts:** automatically stores the daily route (`sensor.trasa_evdash_<id>`) and the last 30 trips with 20m samples (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), ready for both the **evDash HA** mobile app and Lovelace dashboards.
+- **Routes & 20m Trip Charts:** automatically stores the daily route (`sensor.trasa_evdash_<id>`) and the last 30 trips with 20m samples (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), ready for both the **evDash Kia/Hyundai** mobile app and Lovelace dashboards.
 - **Sync Verification for M5Stack SD Backup:** global `sensor.evdash_sync_verify` (including `last_vin` attribute) checked by the firmware before pruning verified SD backup rows.
 - **Persistent Across Restarts:** trips and latest telemetry are persisted in `.storage`.
 
@@ -66,7 +66,7 @@ To collect live vehicle telemetry and GPS data into Home Assistant, you need:
 | **OBD2 adapter (BLE)** | **vLinker MC+ BLE**, **vLinker FD+ BLE**, or **Vgate iCar Pro BLE 4.0** | Supported GATT profiles: `18F0`, `E781`, `FFF0` + generic fallback |
 | **microSD card** *(recommended)* | 4–32 GB formatted as **FAT32** | Offline queue during Wi-Fi outages, 24h verified backup, CSV trip log |
 | **In-car power** | USB-C adapter (5 V / 1–2 A) | Permanent or ignition-switched power |
-| **Android phone** *(optional)* | **evDash HA** app | Live BLE/UDP view, Android Auto, BLE→HA bridge over mobile data |
+| **Android phone** *(optional)* | **evDash Kia/Hyundai** app | Live BLE/UDP view, Android Auto, BLE→HA bridge over mobile data |
 
 > **Important:** ESP32-S3 supports **Bluetooth Low Energy (BLE 4.0 / 5.0)** only. Older inexpensive **ELM327 adapters with Bluetooth Classic (BT 2.0/3.0)** will *not* work with M5Stack CoreS3.
 
@@ -89,7 +89,7 @@ To collect live vehicle telemetry and GPS data into Home Assistant, you need:
    https://github.com/vorcak/evdash-ha-integration
    ```
 4. Select category **Integration** and click **Add**.
-5. Find **evDash HA**, click **Download**, and **restart Home Assistant**.
+5. Find **evDash Kia/Hyundai**, click **Download**, and **restart Home Assistant**.
 
 ### Option 2: Manual Installation
 
@@ -101,7 +101,7 @@ To collect live vehicle telemetry and GPS data into Home Assistant, you need:
 ## Vehicle Setup in Home Assistant
 
 1. Go to **Settings → Devices & Services → Add Integration**.
-2. Search for **evDash HA**.
+2. Search for **evDash Kia/Hyundai**.
 3. Fill in the fields:
    - **Vehicle Name:** e.g. `Kia EV9`
    - **Vehicle ID:** lowercase letters, digits, underscore, e.g. `ev9` *(creates `sensor.evdash_ev9_*` entities)*
@@ -195,7 +195,7 @@ Expected response: `{"status": "ok", "car_id": "ev9"}`.
 | `sensor.ev9_vybrana_jazda` | Selected trip details with 20m `points` |
 | `sensor.evdash_sync_verify` | Global sync verification sensor for M5Stack SD backup pruning |
 
-> **Note:** Entity IDs intentionally keep their original Czech slugs (`_vykon_baterie`, `_napeti_12v`, etc.) for 100% compatibility with the **evDash HA Android / Android Auto** app and M5Stack CoreS3 firmware.
+> **Note:** Entity IDs intentionally keep their original Czech slugs (`_vykon_baterie`, `_napeti_12v`, etc.) for 100% compatibility with the **evDash Kia/Hyundai Android / Android Auto** app and M5Stack CoreS3 firmware.
 
 ---
 
@@ -211,9 +211,9 @@ Whenever a new version is released, all users automatically receive one-click up
      https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/version.json
      ```
    - Clicking **Install** in Home Assistant downloads the firmware binary, **verifies file size and SHA-256 checksum**, and atomically stages it into `/config/www/ota/` so your M5Stack CoreS3 can update over your local network.
-   - *(You can override the OTA manifest URL anytime under Settings → Devices & Services → evDash HA → Configure.)*
+   - *(You can override the OTA manifest URL anytime under Settings → Devices & Services → evDash Kia/Hyundai → Configure.)*
    - *(Note: only secret-free builds are published to `firmware/` — see [`firmware/README.md`](firmware/README.md).)*
-3. **Android App (`evDash HA`):**
+3. **Android App (`evDash Kia/Hyundai`):**
    - Updates are delivered automatically through **Google Play** (Internal Testing).
 
 ---

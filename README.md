@@ -1,4 +1,4 @@
-# evDash HA — Home Assistant Custom Integration
+# evDash Kia/Hyundai — Home Assistant Custom Integration
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.6%2B-blue.svg)](https://www.home-assistant.io/)
@@ -6,7 +6,7 @@
 
 🇨🇿 **Čeština** | 🇬🇧 [English](README.en.md)
 
-Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijímá živou OBD2 a GPS telemetrii z **M5Stack CoreS3** (a volitelně přes BLE bridge z Android aplikace **evDash HA / Android Auto**) přímo přes lokální webhooky — **bez cloudu, bez registrace, s podporou více vozidel přes VIN**.
+Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijímá živou OBD2 a GPS telemetrii z **M5Stack CoreS3** (a volitelně přes BLE bridge z Android aplikace **evDash Kia/Hyundai / Android Auto**) přímo přes lokální webhooky — **bez cloudu, bez registrace, s podporou více vozidel přes VIN**.
 
 ---
 
@@ -26,9 +26,9 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 
 ---
 
-## Android aplikace evDash HA & Android Auto
+## Android aplikace evDash Kia/Hyundai & Android Auto
 
-![Android aplikace evDash HA](docs/screenshots/android-app-cz.png)
+![Android aplikace evDash Kia/Hyundai](docs/screenshots/android-app-cz.png)
 
 - **Stažení (Google Play – Interní testování):** https://play.google.com/apps/internaltest/4700700751167789477
   *(Aplikace je aktuálně v režimu **Interního testování** na Google Play. Chceš-li přidat svůj Google účet mezi testery, otevři prosím [Issue na GitHubu](https://github.com/vorcak/evdash-ha-integration/issues).)*
@@ -49,7 +49,7 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
   - `POST /api/webhook/evdash_batch` — příjem dávky uložených offline záznamů (`{"batch": [...]}`)
 - **Podpora více vozidel (Multi-Car):** automatické rozřazení příchozích dat podle **VIN** (případně `carId`), včetně striktního **M5-only `last_vin` fallbacku** (`deviceId == "cores3-ha"`), který dočasně použije poslední známé M5 VIN, pokud se z OBD nenačte.
 - **45+ entit pro každé vozidlo:** SoC, SoH, HV napětí/proud/výkon, **všechny články baterie + rozdíl v mV** (0V články se nepublikují), teploty modulů a ohřevu, 12V baterie, TPMS tlaky a teploty všech 4 kol, spotřeba s odečtem rekuperace, dojezd/odometr, otáčky motorů, celková energie, nabíjení/zapalování, DTC chyby + tlačítko pro vymazání.
-- **Trasy a 20m grafy jízd:** automatické ukládání denní trasy (`sensor.trasa_evdash_<id>`) i posledních 30 jízd s 20m vzorky (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), připraveno přímo pro mobilní aplikaci **evDash HA** i Lovelace dashboard.
+- **Trasy a 20m grafy jízd:** automatické ukládání denní trasy (`sensor.trasa_evdash_<id>`) i posledních 30 jízd s 20m vzorky (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), připraveno přímo pro mobilní aplikaci **evDash Kia/Hyundai** i Lovelace dashboard.
 - **Ověření synchronizace pro M5Stack SD zálohu:** globální senzor `sensor.evdash_sync_verify` (včetně atributu `last_vin`), který firmware kontroluje před bezpečným promazáním odeslané SD fronty.
 - **Perzistence přes restart HA:** jízdy i poslední telemetrie se ukládají do `.storage`.
 
@@ -66,7 +66,7 @@ Pro sběr živé telemetrie a GPS dat z auta do Home Assistantu potřebuješ:
 | **OBD2 adaptér (BLE)** | **vLinker MC+ BLE**, **vLinker FD+ BLE** nebo **Vgate iCar Pro BLE 4.0** | Podporované GATT profily: `18F0`, `E781`, `FFF0` + generický fallback |
 | **microSD karta** *(doporučeno)* | 4–32 GB, naformátovaná na **FAT32** | Offline fronta při výpadku Wi-Fi, 24h ověřená záloha a CSV log jízd |
 | **Napájení v autě** | USB-C adaptér (5 V / 1–2 A) | Trvalé nebo spínané napájení podle preferencí |
-| **Android telefon** *(volitelně)* | Aplikace **evDash HA** | Živý BLE/UDP náhled, Android Auto, BLE→HA bridge přes mobilní data |
+| **Android telefon** *(volitelně)* | Aplikace **evDash Kia/Hyundai** | Živý BLE/UDP náhled, Android Auto, BLE→HA bridge přes mobilní data |
 
 > **Důležité:** ESP32-S3 podporuje pouze **Bluetooth Low Energy (BLE 4.0 / 5.0)**. Staré levné adaptéry **ELM327 s Bluetooth Classic (BT 2.0/3.0)** nebudou s M5Stack CoreS3 fungovat.
 
@@ -89,7 +89,7 @@ Pro sběr živé telemetrie a GPS dat z auta do Home Assistantu potřebuješ:
    https://github.com/vorcak/evdash-ha-integration
    ```
 4. Vyber kategorii **Integrace (Integration)** a klikni na **Přidat**.
-5. Najdi **evDash HA**, klikni na **Stáhnout (Download)** a **restartuj Home Assistant**.
+5. Najdi **evDash Kia/Hyundai**, klikni na **Stáhnout (Download)** a **restartuj Home Assistant**.
 
 ### Možnost 2: Ruční instalace
 
@@ -101,7 +101,7 @@ Pro sběr živé telemetrie a GPS dat z auta do Home Assistantu potřebuješ:
 ## Nastavení vozidla v Home Assistantu
 
 1. Přejdi do **Nastavení → Zařízení a služby → Přidat integraci**.
-2. Vyhledej **evDash HA**.
+2. Vyhledej **evDash Kia/Hyundai**.
 3. Vyplň údaje:
    - **Název vozidla:** např. `Kia EV9`
    - **ID vozidla:** malá písmena/číslice/podtržítko, např. `ev9` *(vytvoří entity `sensor.evdash_ev9_*`)*
@@ -209,9 +209,9 @@ Jakmile vyjde nová verze, všichni uživatelé dostanou možnost aktualizace je
      https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/version.json
      ```
    - Po kliknutí na **Instalovat** v Home Assistantu stáhne novou binárku, **ověří její velikost a SHA-256 kontrolní součet** a bezpečně ji připraví do `/config/www/ota/` — tvoje M5Stack CoreS3 si ji následně stáhne lokálně z tvého HA.
-   - *(URL OTA manifestu lze kdykoli změnit v nastavení integrace: Nastavení → Zařízení a služby → evDash HA → Konfigurovat.)*
+   - *(URL OTA manifestu lze kdykoli změnit v nastavení integrace: Nastavení → Zařízení a služby → evDash Kia/Hyundai → Konfigurovat.)*
    - *(Poznámka: do veřejného kanálu `firmware/` se publikují pouze čisté buildy bez osobních údajů — viz [`firmware/README.md`](firmware/README.md).)*
-3. **Android aplikace `evDash HA`:**
+3. **Android aplikace `evDash Kia/Hyundai`:**
    - Aktualizace chodí automaticky přes **Google Play** (Interní testování).
 
 ---
@@ -248,10 +248,10 @@ Soubory jsou pak dostupné na `http://<HA_IP>:8123/local/ota/version.json`.
 
 > **[Full English documentation, required hardware & translated screenshots → README.en.md](README.en.md)**
 
-**evDash HA** is a HACS-compatible Home Assistant custom integration for local push EV telemetry from **M5Stack CoreS3 (OBD2 + GPS)** and the **evDash HA Android / Android Auto** app.
+**evDash Kia/Hyundai** is a HACS-compatible Home Assistant custom integration for local push EV telemetry from **M5Stack CoreS3 (OBD2 + GPS)** and the **evDash Kia/Hyundai Android / Android Auto** app.
 
 - **Hardware:** **M5Stack CoreS3** (ESP32-S3) + **M5Stack GPS Unit v2.1 (ATGM336H-6N)** (Grove Port C, auto-detected pins/baud) + **BLE OBD2 adapter** (**vLinker MC+/FD+ BLE** or **Vgate iCar Pro BLE 4.0** — classic BT 2.0/3.0 ELM327 is *not* supported by ESP32-S3) + FAT32 microSD card for offline queue/backup + USB-C power (5 V / 1–2 A).
-- **Install via HACS:** HACS → ⋮ → *Custom repositories* → add this repository URL as category **Integration**, download **evDash HA**, restart Home Assistant.
-- **Configure:** *Settings → Devices & Services → Add Integration → evDash HA*. Enter a vehicle name, slug `car_id` (e.g. `ev9`), optional VIN (for routing multiple cars), and max cell count.
+- **Install via HACS:** HACS → ⋮ → *Custom repositories* → add this repository URL as category **Integration**, download **evDash Kia/Hyundai**, restart Home Assistant.
+- **Configure:** *Settings → Devices & Services → Add Integration → evDash Kia/Hyundai*. Enter a vehicle name, slug `car_id` (e.g. `ev9`), optional VIN (for routing multiple cars), and max cell count.
 - **Webhooks:** POST JSON telemetry to `/api/webhook/evdash_telemetry` or batches (`{"batch": [...]}`) to `/api/webhook/evdash_batch`. No cloud services or API keys required.
 - **Included:** 45+ sensors per vehicle (SoC, SoH, HV pack, all cell voltages & delta mV, module temps, 12V battery, TPMS, DTC), GPS tracker, daily route sensor, last 30 trips with 20m samples, and global `sensor.evdash_sync_verify`.

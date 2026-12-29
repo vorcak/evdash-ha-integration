@@ -1,6 +1,6 @@
-# Ukázkový Lovelace dashboard pro integraci evDash HA
+# Ukázkový Lovelace dashboard pro integraci evDash Kia/Hyundai
 # Nahraď "ev9" svým zvoleným car_id.
-title: evDash HA
+title: evDash Kia/Hyundai
 views:
   - title: Přehled
     path: overview

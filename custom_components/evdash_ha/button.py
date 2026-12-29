@@ -1,4 +1,4 @@
-"""Button entity for clearing stored DTC codes in evDash HA."""
+"""Button entity for clearing stored DTC codes in evDash Kia/Hyundai."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up evDash HA clear-DTC button."""
+    """Set up evDash Kia/Hyundai clear-DTC button."""
     car_id = entry.data[CONF_CAR_ID]
     store: EvDashVehicleStore = hass.data[DOMAIN]["vehicles"][car_id]
     async_add_entities([EvDashClearDtcButton(store)])
@@ -37,7 +37,7 @@ class EvDashClearDtcButton(ButtonEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, store.car_id)},
             name=f"evDash {store.car_name}",
-            manufacturer="evDash HA",
+            manufacturer="evDash Kia/Hyundai",
             model="M5Stack CoreS3 OBD2",
         )
 

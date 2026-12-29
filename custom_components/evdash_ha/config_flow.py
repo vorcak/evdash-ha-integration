@@ -1,4 +1,4 @@
-"""Config flow for evDash HA."""
+"""Config flow for evDash Kia/Hyundai."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ CAR_ID_RE = re.compile(r"^[a-z0-9_]+$")
 
 
 class EvDashConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for evDash HA."""
+    """Handle a config flow for evDash Kia/Hyundai."""
 
     VERSION = 1
 
@@ -103,7 +103,7 @@ class EvDashConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class EvDashOptionsFlow(config_entries.OptionsFlow):
-    """Handle options flow for evDash HA."""
+    """Handle options flow for evDash Kia/Hyundai."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         self._entry = config_entry

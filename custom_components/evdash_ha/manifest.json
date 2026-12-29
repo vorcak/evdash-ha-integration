@@ -1,6 +1,6 @@
 {
   "domain": "evdash_ha",
-  "name": "evDash HA",
+  "name": "evDash Kia/Hyundai",
   "categories": ["vehicles_transport.cars_evs"],
   "codeowners": ["@vorcak"],
   "config_flow": true,

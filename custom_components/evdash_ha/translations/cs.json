@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Přidat vozidlo evDash HA",
-        "description": "Nastavte vozidlo pro příjem lokální OBD2 telemetrie z M5Stack CoreS3 nebo Android aplikace evDash HA přes Home Assistant webhooky.",
+        "title": "Přidat vozidlo evDash Kia/Hyundai",
+        "description": "Nastavte vozidlo pro příjem lokální OBD2 telemetrie z M5Stack CoreS3 nebo Android aplikace evDash Kia/Hyundai přes Home Assistant webhooky.",
         "data": {
           "car_name": "Název vozidla (např. Kia EV9)",
           "car_id": "ID vozidla (malá písmena, číslice, _, např. ev9)",
@@ -26,7 +26,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Upravit vozidlo evDash HA",
+        "title": "Upravit vozidlo evDash Kia/Hyundai",
         "data": {
           "car_name": "Název vozidla",
           "vin": "VIN vozidla (volitelné)",

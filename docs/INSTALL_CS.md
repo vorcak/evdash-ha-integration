@@ -1,4 +1,4 @@
-# Podrobný návod k instalaci a nahrání na GitHub (evDash HA)
+# Podrobný návod k instalaci a nahrání na GitHub (evDash Kia/Hyundai)
 
 Tento návod pokrývá jak **nahrání tohoto repozitáře na tvůj GitHub** (aby si ho mohl kdokoli nainstalovat jedním kliknutím přes HACS), tak **instalaci a otestování v Home Assistantu**.
 
@@ -11,7 +11,7 @@ Tento návod pokrývá jak **nahrání tohoto repozitáře na tvůj GitHub** (ab
 - [ ] **BLE OBD2 adaptér** — **vLinker MC+ BLE**, **vLinker FD+ BLE** nebo **Vgate iCar Pro BLE 4.0** *(pozor: staré BT Classic ELM327 nefungují s ESP32-S3)*
 - [ ] **microSD karta (FAT32)** pro offline frontu, 24h ověřenou zálohu a CSV log jízd
 - [ ] **USB-C napájení v autě** (5 V / 1–2 A)
-- [ ] *(Volitelně)* Android telefon s aplikací **evDash HA** (Android Auto + BLE→HA bridge)
+- [ ] *(Volitelně)* Android telefon s aplikací **evDash Kia/Hyundai** (Android Auto + BLE→HA bridge)
 
 ---
 
@@ -43,7 +43,7 @@ Hotovo! Teď můžeš komukoli poslat odkaz na svůj GitHub repozitář.
 1. V Home Assistantu otevři **HACS**.
 2. Vpravo nahoře klikni na **⋮ → Vlastní repozitáře**.
 3. Do pole URL zadej `https://github.com/vorcak/evdash-ha-integration`, vyber kategorii **Integrace** a potvrď **Přidat**.
-4. Klikni na přidaný záznam **evDash HA** → **Stáhnout**.
+4. Klikni na přidaný záznam **evDash Kia/Hyundai** → **Stáhnout**.
 5. **Restartuj Home Assistant** (*Vývojářské nástroje → Restartovat*).
 
 ### Ručně (bez HACS)
@@ -56,7 +56,7 @@ Hotovo! Teď můžeš komukoli poslat odkaz na svůj GitHub repozitář.
 ## 3. Přidání vozidla v Home Assistantu
 
 1. Otevři **Nastavení → Zařízení a služby → Přidat integraci**.
-2. Vyhledej **evDash HA**.
+2. Vyhledej **evDash Kia/Hyundai**.
 3. Vyplň:
    - **Název vozidla:** např. `Kia EV9`
    - **ID vozidla:** např. `ev9` (bez mezer a diakritiky)
@@ -81,12 +81,12 @@ Ve **Vývojářské nástroje → Stavy** vyhledej `sensor.evdash_ev9_soc` — m
 
 ---
 
-## 5. Využití s Android aplikací `evDash HA` a M5Stack CoreS3
+## 5. Využití s Android aplikací `evDash Kia/Hyundai` a M5Stack CoreS3
 
 - **M5Stack CoreS3:** posílá data na `http://<HA_IP>:8123/api/webhook/evdash_telemetry` a offline dávky na `http://<HA_IP>:8123/api/webhook/evdash_batch`. Před promazáním záloh na SD kartě ověřuje stav `sensor.evdash_sync_verify`.
-- **Android aplikace `evDash HA`:** připojuje se přímo přes OAuth2 k tvému Home Assistantu (lokálně nebo přes WireGuard VPN) a čte přesně tyto názvy entit (`sensor.evdash_<id>_*`, `sensor.trasa_evdash_<id>`, `sensor.<id>_vybrana_jazda`, `device_tracker.evdash_<id>_car`).
+- **Android aplikace `evDash Kia/Hyundai`:** připojuje se přímo přes OAuth2 k tvému Home Assistantu (lokálně nebo přes WireGuard VPN) a čte přesně tyto názvy entit (`sensor.evdash_<id>_*`, `sensor.trasa_evdash_<id>`, `sensor.<id>_vybrana_jazda`, `device_tracker.evdash_<id>_car`).
   - **Odkaz na Google Play (Interní testování):** https://play.google.com/apps/internaltest/4700700751167789477 *(instalace z Google Play automaticky aktivuje Android Auto; pro přidání mezi testery otevři [Issue na GitHubu](https://github.com/vorcak/evdash-ha-integration/issues)).*
-- **Výběr vozidla bez složitých úprav:** Pokud používáš víc vozidel (`ev9b`, `ev9c`, `ev6`), přidej integraci **evDash HA** 3× s odpovídajícími `car_id` a `vin`.
+- **Výběr vozidla bez složitých úprav:** Pokud používáš víc vozidel (`ev9b`, `ev9c`, `ev6`), přidej integraci **evDash Kia/Hyundai** 3× s odpovídajícími `car_id` a `vin`.
 
 ---
 
