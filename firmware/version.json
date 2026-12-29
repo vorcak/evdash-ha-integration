@@ -1,8 +1,8 @@
 {
-    "version":  "2026.12.26-1",
-    "build":  110,
-    "size":  1321344,
-    "sha256":  "b6975a4e0fb78610de5172ebf0e4c234500d9a27986f5a6767ec931087625e8e",
+    "version":  "2026.12.29-6",
+    "build":  129,
+    "size":  1333376,
+    "sha256":  "504d483c332d82baef682c9c3d7629844028d97014f6258347f0d6f3df3fd3af",
     "url":  "https://raw.githubusercontent.com/vorcak/evdash-ha-integration/main/firmware/ha_firmware.bin",
-    "notes":  "Oprava dotyku M5 (I2C FT6336U fallback + rychla reakce pri OBD), oprava WireGuard/NTP (HTTP Date fallback + diagnostika v liste)"
+    "notes":  "Public secret-free build (Wi-Fi Setup Portal + /config.json): neblokujici SD fronta s karantenou, WireGuard split retry, ukladani posledniho VIN do NVS/SD, prioritni cteni VIN/Odo z OBD, BLE MTU 512 pro Android Auto live relay, filtrovani 0V clanku."
 }
