@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any
 
 from aiohttp import web
@@ -43,14 +44,18 @@ def _ensure_domain_data(hass: HomeAssistant) -> dict[str, Any]:
             "verify_created": False,
             "update_created": False,
             "ota_manifest_url": DEFAULT_OTA_MANIFEST_URL,
+            "last_m5_vin": "",
+            "last_m5_vin_ts": 0,
         },
     )
 
 
 def _resolve_target_vehicle(
-    vehicles: dict[str, EvDashVehicleStore], payload: dict[str, Any]
+    vehicles: dict[str, EvDashVehicleStore],
+    payload: dict[str, Any],
+    last_m5_vin: str = "",
 ) -> EvDashVehicleStore | None:
-    """Route incoming payload to the matching vehicle by VIN, car_id, or fallback."""
+    """Route incoming payload to the matching vehicle by VIN, M5 last VIN, car_id, or fallback."""
     if not vehicles:
         return None
 
@@ -59,6 +64,22 @@ def _resolve_target_vehicle(
         for store in vehicles.values():
             if store.vin and store.vin == vin:
                 return store
+
+    is_m5_rec = str(payload.get("deviceId") or "").strip() == "cores3-ha"
+    if not vin and is_m5_rec:
+        cand_vin = last_m5_vin.strip().upper()
+        if cand_vin:
+            for store in vehicles.values():
+                if store.vin and store.vin == cand_vin:
+                    return store
+        best_store: EvDashVehicleStore | None = None
+        best_ts = 0
+        for store in vehicles.values():
+            if store.last_ts > best_ts:
+                best_ts = store.last_ts
+                best_store = store
+        if best_store is not None:
+            return best_store
 
     req_car = str(payload.get("carId") or payload.get("car_id") or "").strip().lower()
     if req_car and req_car in vehicles:
@@ -73,6 +94,28 @@ def _resolve_target_vehicle(
             return store
 
     return None
+
+
+def _apply_m5_vin_tracking(
+    data: dict[str, Any],
+    rec: dict[str, Any],
+    store: EvDashVehicleStore,
+) -> dict[str, Any]:
+    """Track explicit M5 VINs and backfill missing VIN strictly for M5 records."""
+    if str(rec.get("deviceId") or "").strip() != "cores3-ha":
+        return rec
+    raw_vin = str(rec.get("vin") or "").strip().upper()
+    if raw_vin:
+        if not rec.get("vinCached"):
+            data["last_m5_vin"] = raw_vin
+            data["last_m5_vin_ts"] = int(time.time())
+        return rec
+    if store.vin:
+        patched = dict(rec)
+        patched["vin"] = store.vin
+        patched["vinCached"] = True
+        return patched
+    return rec
 
 
 def _make_telemetry_handler(hass: HomeAssistant):
@@ -91,7 +134,9 @@ def _make_telemetry_handler(hass: HomeAssistant):
             )
 
         data = _ensure_domain_data(hass)
-        store = _resolve_target_vehicle(data["vehicles"], payload)
+        store = _resolve_target_vehicle(
+            data["vehicles"], payload, str(data.get("last_m5_vin") or "")
+        )
         if store is None:
             _LOGGER.debug(
                 "evDash webhook %s received telemetry with unmatched VIN=%s",
@@ -102,6 +147,7 @@ def _make_telemetry_handler(hass: HomeAssistant):
                 {"status": "ignored", "reason": "no_matching_vehicle"}, status=200
             )
 
+        payload = _apply_m5_vin_tracking(data, payload, store)
         await store.async_ingest_record(payload)
         return web.json_response({"status": "ok", "car_id": store.car_id}, status=200)
 
@@ -131,9 +177,16 @@ def _make_batch_handler(hass: HomeAssistant):
 
         data = _ensure_domain_data(hass)
         grouped: dict[str, list[dict[str, Any]]] = {}
-        for rec in records:
-            store = _resolve_target_vehicle(data["vehicles"], rec)
+        ordered_records = sorted(
+            records,
+            key=lambda r: int(r["gpsTs"]) if isinstance(r.get("gpsTs"), (int, float)) else 0,
+        )
+        for rec in ordered_records:
+            store = _resolve_target_vehicle(
+                data["vehicles"], rec, str(data.get("last_m5_vin") or "")
+            )
             if store is not None:
+                rec = _apply_m5_vin_tracking(data, rec, store)
                 grouped.setdefault(store.car_id, []).append(rec)
 
         processed = 0

@@ -36,9 +36,9 @@ Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 
 - **Key features:**
   - Direct Home Assistant OAuth2 login with real-time WebSocket updates
   - Direct live telemetry from **M5Stack CoreS3** over **BLE** and local **Wi-Fi UDP** (works even when HA is offline)
-  - **BLE→HA bridge** over mobile data (4G/5G) when M5Stack has no Wi-Fi connection
+  - **BLE→HA bridge** over mobile data (4G/5G) from both the phone app and **Android Auto** (automatic WireGuard VPN, offline re-queueing, and `M5→HA` status pill)
   - Built-in per-app **WireGuard VPN** tunnel for secure remote access to your home HA server
-  - Multi-vehicle dashboard (`EV9b`, `EV9c`, `EV6`), full cell voltage bar chart + Δ mV, 20m trip charts, OpenStreetMap routes, and quick lock/climate/charging controls
+  - Multi-vehicle dashboard (`EV9b`, `EV9c`, `EV6`), full cell voltage bar chart + Δ mV (0V cells filtered out), 20m trip charts with net energy (regen subtracted), OpenStreetMap routes, and quick lock/climate/charging controls
 
 ---
 
@@ -47,10 +47,10 @@ Custom (HACS-compatible) **Home Assistant** integration that receives live OBD2 
 - **Local Push Webhooks (no cloud):**
   - `POST /api/webhook/evdash_telemetry` — live single-record updates
   - `POST /api/webhook/evdash_batch` — offline batch upload (`{"batch": [...]}`)
-- **Multi-Car Support:** automatically routes incoming records by **VIN** (or `carId`).
-- **45+ Entities per Vehicle:** SoC, SoH, HV voltage/current/power, **all individual cell voltages + delta mV**, module & heater temperatures, 12V auxiliary battery, 4-wheel TPMS pressures and temperatures, consumption, range/odometer, motor RPMs, cumulative energy, charging/ignition states, DTC codes + clear button.
+- **Multi-Car Support:** automatically routes incoming records by **VIN** (or `carId`), including strict **M5-only `last_vin` fallback** (`deviceId == "cores3-ha"`) to keep routing packets to the last known M5 vehicle when VIN cannot be read from OBD.
+- **45+ Entities per Vehicle:** SoC, SoH, HV voltage/current/power, **all individual cell voltages + delta mV** (0V cells are never published), module & heater temperatures, 12V auxiliary battery, 4-wheel TPMS pressures and temperatures, net consumption (subtracting regeneration), range/odometer, motor RPMs, cumulative energy, charging/ignition states, DTC codes + clear button.
 - **Routes & 20m Trip Charts:** automatically stores the daily route (`sensor.trasa_evdash_<id>`) and the last 30 trips with 20m samples (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), ready for both the **evDash HA** mobile app and Lovelace dashboards.
-- **Sync Verification for M5Stack SD Backup:** global `sensor.evdash_sync_verify` checked by the firmware before pruning verified SD backup rows.
+- **Sync Verification for M5Stack SD Backup:** global `sensor.evdash_sync_verify` (including `last_vin` attribute) checked by the firmware before pruning verified SD backup rows.
 - **Persistent Across Restarts:** trips and latest telemetry are persisted in `.storage`.
 
 ---

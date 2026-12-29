@@ -329,17 +329,20 @@ class EvDashSyncVerifySensor(SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        vehicles: dict[str, EvDashVehicleStore] = self.hass.data.get(DOMAIN, {}).get(
-            "vehicles", {}
-        )
+        domain_data: dict[str, Any] = self.hass.data.get(DOMAIN, {})
+        vehicles: dict[str, EvDashVehicleStore] = domain_data.get("vehicles", {})
         attrs: dict[str, Any] = {}
         max_ts = 0
+        latest_vin = ""
         for car_id, store in vehicles.items():
             attrs[f"{car_id}_ok"] = store.sync_ok
             attrs[f"{car_id}_ts"] = store.last_ts
             attrs[f"{car_id}_km"] = round(store.last_km, 2)
             if store.last_ts > max_ts:
                 max_ts = store.last_ts
+                if store.vin:
+                    latest_vin = store.vin
+        attrs["last_vin"] = str(domain_data.get("last_m5_vin") or latest_vin)
         attrs["max_ts"] = max_ts
         attrs["updated_ts"] = int(time.time())
         return attrs

@@ -36,9 +36,9 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 - **Hlavní funkce:**
   - Přímé OAuth2 přihlášení do Home Assistantu a živé aktualizace přes WebSocket
   - Přímý příjem živých dat z **M5Stack CoreS3** přes **BLE** a lokální **Wi-Fi UDP** (i bez dostupného HA)
-  - **BLE→HA bridge** přes mobilní data (4G/5G), když M5Stack nemá vlastní Wi-Fi
+  - **BLE→HA bridge** přes mobilní data (4G/5G) z telefonu i přímo z **Android Auto** (automatický WireGuard VPN tunel, offline fronta s opakovaným odesláním a indikátor `M5→HA`)
   - Vestavěný per-app **WireGuard VPN** tunel pro bezpečný přístup k domácímu HA odkudkoliv
-  - Přehled více aut (`EV9b`, `EV9c`, `EV6`), graf všech článků + Δ mV, 20m grafy jízd, mapa na OpenStreetMap a ovládání zámku/klimatizace/nabíjení
+  - Přehled více aut (`EV9b`, `EV9c`, `EV6`), graf všech článků + Δ mV (bez 0V článků), 20m grafy jízd s odečtem rekuperace, mapa na OpenStreetMap a ovládání zámku/klimatizace/nabíjení
 
 ---
 
@@ -47,10 +47,10 @@ Vlastní (HACS-kompatibilní) integrace pro **Home Assistant**, která přijím�
 - **Lokální Push webhooky (bez cloudu):**
   - `POST /api/webhook/evdash_telemetry` — příjem jednotlivých živých záznamů
   - `POST /api/webhook/evdash_batch` — příjem dávky uložených offline záznamů (`{"batch": [...]}`)
-- **Podpora více vozidel (Multi-Car):** automatické rozřazení příchozích dat podle **VIN** (případně `carId`).
-- **45+ entit pro každé vozidlo:** SoC, SoH, HV napětí/proud/výkon, **všechny články baterie + rozdíl v mV**, teploty modulů a ohřevu, 12V baterie, TPMS tlaky a teploty všech 4 kol, spotřeba, dojezd/odometr, otáčky motorů, celková energie, nabíjení/zapalování, DTC chyby + tlačítko pro vymazání.
+- **Podpora více vozidel (Multi-Car):** automatické rozřazení příchozích dat podle **VIN** (případně `carId`), včetně striktního **M5-only `last_vin` fallbacku** (`deviceId == "cores3-ha"`), který dočasně použije poslední známé M5 VIN, pokud se z OBD nenačte.
+- **45+ entit pro každé vozidlo:** SoC, SoH, HV napětí/proud/výkon, **všechny články baterie + rozdíl v mV** (0V články se nepublikují), teploty modulů a ohřevu, 12V baterie, TPMS tlaky a teploty všech 4 kol, spotřeba s odečtem rekuperace, dojezd/odometr, otáčky motorů, celková energie, nabíjení/zapalování, DTC chyby + tlačítko pro vymazání.
 - **Trasy a 20m grafy jízd:** automatické ukládání denní trasy (`sensor.trasa_evdash_<id>`) i posledních 30 jízd s 20m vzorky (`sensor.<id>_vybrana_jazda` + `select.<id>_vybrana_jazda`), připraveno přímo pro mobilní aplikaci **evDash HA** i Lovelace dashboard.
-- **Ověření synchronizace pro M5Stack SD zálohu:** globální senzor `sensor.evdash_sync_verify`, který firmware kontroluje před bezpečným promazáním odeslané SD fronty.
+- **Ověření synchronizace pro M5Stack SD zálohu:** globální senzor `sensor.evdash_sync_verify` (včetně atributu `last_vin`), který firmware kontroluje před bezpečným promazáním odeslané SD fronty.
 - **Perzistence přes restart HA:** jízdy i poslední telemetrie se ukládají do `.storage`.
 
 ---
